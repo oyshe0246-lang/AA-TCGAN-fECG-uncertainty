@@ -1,0 +1,260 @@
+===== cell 1: 1_install_download_data =====
+  Installing build dependencies ... [?25l[?25hdone
+  Getting requirements to build wheel ... [?25l[?25hdone
+  Preparing metadata (pyproject.toml) ... [?25l[?25hdone
+  Building wheel for pyedflib (pyproject.toml) ... [?25l[?25hdone
+r01.edf size (bytes): 3061792
+r04.edf size (bytes): 3061792
+r07.edf size (bytes): 3061792
+r08.edf size (bytes): 3061792
+r10.edf size (bytes): 3061792
+
+===== cell 2: 2_imports_settings =====
+Using device: cuda:0
+
+===== cell 3: 3_data_read_once_build_leakage_free_loso_folds =====
+r01: 599 windows x 4 abdominal channels
+r04: 599 windows x 4 abdominal channels
+r07: 599 windows x 4 abdominal channels
+r08: 599 windows x 4 abdominal channels
+r10: 599 windows x 4 abdominal channels
+
+===== cell 3: 3_data_read_once_build_leakage_free_loso_folds =====
+Leakage audit passed: no test patient, window or overlapping window is used for training or validation.
+
+===== cell 4: 4_models_same_blocks_as_before_switchable_se_cw_dual_head =====
+TCGAN_1ch        686,680 parameters
+SECW_det_1ch     689,880 parameters
+SECW_unc_1ch   1,330,080 parameters
+SECW_unc_4ch   1,330,272 parameters
+
+===== cell 7: 7_loso_loop_train_evaluate_every_fold =====
+
+================ FOLD: test patient r01 ================
+  [TCGAN_1ch | test r01] epoch   1/50 D=1.3609 G=0.6999 (27s)
+  [TCGAN_1ch | test r01] epoch  10/50 D=1.3179 G=0.5244 (235s)
+  [TCGAN_1ch | test r01] epoch  20/50 D=1.3115 G=0.5018 (464s)
+  [TCGAN_1ch | test r01] epoch  30/50 D=1.3116 G=0.4948 (691s)
+  [TCGAN_1ch | test r01] epoch  40/50 D=1.3131 G=0.4911 (918s)
+  [TCGAN_1ch | test r01] epoch  50/50 D=1.3084 G=0.4892 (1145s)
+  [saved] TCGAN_1ch test r01: QSNR 17.064 dB | MSE 0.00556
+  [SECW_det_1ch | test r01] epoch   1/50 D=1.3141 G=0.6638 (26s)
+  [SECW_det_1ch | test r01] epoch  10/50 D=1.3102 G=0.5323 (258s)
+  [SECW_det_1ch | test r01] epoch  20/50 D=1.3192 G=0.4903 (516s)
+  [SECW_det_1ch | test r01] epoch  30/50 D=1.3245 G=0.4743 (775s)
+  [SECW_det_1ch | test r01] epoch  40/50 D=1.3229 G=0.4661 (1032s)
+  [SECW_det_1ch | test r01] epoch  50/50 D=1.3244 G=0.4618 (1289s)
+  [saved] SECW_det_1ch test r01: QSNR 17.614 dB | MSE 0.00562
+  [SECW_unc_1ch | test r01] epoch   1/50 D=1.3715 G=0.3136 (26s)
+  [SECW_unc_1ch | test r01] epoch  10/50 D=1.3052 G=-0.0526 (264s)
+  [SECW_unc_1ch | test r01] epoch  20/50 D=1.3056 G=-0.1956 (526s)
+  [SECW_unc_1ch | test r01] epoch  30/50 D=1.2952 G=-0.2573 (788s)
+  [SECW_unc_1ch | test r01] epoch  40/50 D=1.2837 G=-0.2993 (1050s)
+  [SECW_unc_1ch | test r01] epoch  50/50 D=1.2671 G=-0.3289 (1312s)
+  [saved] SECW_unc_1ch test r01: QSNR 16.750 dB | MSE 0.00684 | aleatoric 0.1571 | epistemic 0.0252 | s2_tot 1.493
+  [SECW_unc_4ch | test r01] epoch   1/50 D=1.3394 G=0.3162 (7s)
+  [SECW_unc_4ch | test r01] epoch  10/50 D=1.3679 G=0.0075 (66s)
+  [SECW_unc_4ch | test r01] epoch  20/50 D=1.3106 G=-0.1498 (132s)
+  [SECW_unc_4ch | test r01] epoch  30/50 D=1.3196 G=-0.2578 (197s)
+  [SECW_unc_4ch | test r01] epoch  40/50 D=1.3233 G=-0.3494 (263s)
+  [SECW_unc_4ch | test r01] epoch  50/50 D=1.3225 G=-0.4144 (329s)
+  [saved] SECW_unc_4ch test r01: QSNR 18.219 dB | MSE 0.00384 | aleatoric 0.1484 | epistemic 0.0167 | s2_tot 1.614
+
+================ FOLD: test patient r04 ================
+  [TCGAN_1ch | test r04] epoch   1/50 D=1.3774 G=0.6794 (23s)
+  [TCGAN_1ch | test r04] epoch  10/50 D=1.3255 G=0.5166 (227s)
+  [TCGAN_1ch | test r04] epoch  20/50 D=1.3391 G=0.4737 (455s)
+  [TCGAN_1ch | test r04] epoch  30/50 D=1.3519 G=0.4518 (682s)
+  [TCGAN_1ch | test r04] epoch  40/50 D=1.3524 G=0.4413 (908s)
+  [TCGAN_1ch | test r04] epoch  50/50 D=1.3563 G=0.4337 (1134s)
+  [saved] TCGAN_1ch test r04: QSNR 8.253 dB | MSE 0.03478
+  [SECW_det_1ch | test r04] epoch   1/50 D=1.3249 G=0.6544 (26s)
+  [SECW_det_1ch | test r04] epoch  10/50 D=1.3366 G=0.4888 (255s)
+  [SECW_det_1ch | test r04] epoch  20/50 D=1.3469 G=0.4535 (511s)
+  [SECW_det_1ch | test r04] epoch  30/50 D=1.3518 G=0.4386 (766s)
+  [SECW_det_1ch | test r04] epoch  40/50 D=1.3519 G=0.4300 (1021s)
+  [SECW_det_1ch | test r04] epoch  50/50 D=1.3521 G=0.4258 (1276s)
+  [saved] SECW_det_1ch test r04: QSNR 8.473 dB | MSE 0.03169
+  [SECW_unc_1ch | test r04] epoch   1/50 D=1.3788 G=0.3169 (26s)
+  [SECW_unc_1ch | test r04] epoch  10/50 D=1.2654 G=-0.0870 (264s)
+  [SECW_unc_1ch | test r04] epoch  20/50 D=1.2868 G=-0.2560 (528s)
+  [SECW_unc_1ch | test r04] epoch  30/50 D=1.2685 G=-0.3286 (793s)
+  [SECW_unc_1ch | test r04] epoch  40/50 D=1.2421 G=-0.3568 (1057s)
+  [SECW_unc_1ch | test r04] epoch  50/50 D=1.2126 G=-0.3628 (1321s)
+  [saved] SECW_unc_1ch test r04: QSNR 8.208 dB | MSE 0.03052 | aleatoric 0.5383 | epistemic 0.0413 | s2_tot 1.278
+  [SECW_unc_4ch | test r04] epoch   1/50 D=1.3402 G=0.3156 (7s)
+  [SECW_unc_4ch | test r04] epoch  10/50 D=1.3621 G=-0.1435 (66s)
+  [SECW_unc_4ch | test r04] epoch  20/50 D=1.3348 G=-0.3390 (132s)
+  [SECW_unc_4ch | test r04] epoch  30/50 D=1.3341 G=-0.4395 (198s)
+  [SECW_unc_4ch | test r04] epoch  40/50 D=1.3394 G=-0.5295 (263s)
+  [SECW_unc_4ch | test r04] epoch  50/50 D=1.3373 G=-0.5999 (329s)
+  [saved] SECW_unc_4ch test r04: QSNR 8.139 dB | MSE 0.02754 | aleatoric 0.5709 | epistemic 0.0269 | s2_tot 2.128
+
+================ FOLD: test patient r07 ================
+  [TCGAN_1ch | test r07] epoch   1/50 D=1.3735 G=0.6539 (23s)
+  [TCGAN_1ch | test r07] epoch  10/50 D=1.3420 G=0.4728 (227s)
+  [TCGAN_1ch | test r07] epoch  20/50 D=1.3450 G=0.4472 (453s)
+  [TCGAN_1ch | test r07] epoch  30/50 D=1.3497 G=0.4353 (680s)
+  [TCGAN_1ch | test r07] epoch  40/50 D=1.3457 G=0.4314 (906s)
+  [TCGAN_1ch | test r07] epoch  50/50 D=1.3354 G=0.4358 (1132s)
+  [saved] TCGAN_1ch test r07: QSNR 7.715 dB | MSE 0.03884
+  [SECW_det_1ch | test r07] epoch   1/50 D=1.3539 G=0.6375 (26s)
+  [SECW_det_1ch | test r07] epoch  10/50 D=1.3429 G=0.4695 (255s)
+  [SECW_det_1ch | test r07] epoch  20/50 D=1.3498 G=0.4381 (511s)
+  [SECW_det_1ch | test r07] epoch  30/50 D=1.3513 G=0.4262 (766s)
+  [SECW_det_1ch | test r07] epoch  40/50 D=1.3498 G=0.4206 (1022s)
+  [SECW_det_1ch | test r07] epoch  50/50 D=1.3483 G=0.4207 (1277s)
+  [saved] SECW_det_1ch test r07: QSNR 7.780 dB | MSE 0.03878
+  [SECW_unc_1ch | test r07] epoch   1/50 D=1.2893 G=0.3522 (26s)
+  [SECW_unc_1ch | test r07] epoch  10/50 D=1.2802 G=-0.1341 (262s)
+  [SECW_unc_1ch | test r07] epoch  20/50 D=1.2933 G=-0.2742 (524s)
+  [SECW_unc_1ch | test r07] epoch  30/50 D=1.2810 G=-0.3535 (786s)
+  [SECW_unc_1ch | test r07] epoch  40/50 D=1.2672 G=-0.3953 (1048s)
+  [SECW_unc_1ch | test r07] epoch  50/50 D=1.2475 G=-0.4176 (1314s)
+  [saved] SECW_unc_1ch test r07: QSNR 8.253 dB | MSE 0.03533 | aleatoric 0.6269 | epistemic 0.0330 | s2_tot 1.300
+  [SECW_unc_4ch | test r07] epoch   1/50 D=1.3351 G=0.3037 (7s)
+  [SECW_unc_4ch | test r07] epoch  10/50 D=1.3815 G=-0.1072 (70s)
+  [SECW_unc_4ch | test r07] epoch  20/50 D=1.3299 G=-0.2889 (139s)
+  [SECW_unc_4ch | test r07] epoch  30/50 D=1.3286 G=-0.4428 (209s)
+  [SECW_unc_4ch | test r07] epoch  40/50 D=1.3319 G=-0.5481 (277s)
+  [SECW_unc_4ch | test r07] epoch  50/50 D=1.3306 G=-0.6236 (344s)
+  [saved] SECW_unc_4ch test r07: QSNR 7.328 dB | MSE 0.03492 | aleatoric 0.6316 | epistemic 0.0218 | s2_tot 2.182
+
+================ FOLD: test patient r08 ================
+  [TCGAN_1ch | test r08] epoch   1/50 D=1.3619 G=0.7057 (23s)
+  [TCGAN_1ch | test r08] epoch  10/50 D=1.3033 G=0.5538 (228s)
+  [TCGAN_1ch | test r08] epoch  20/50 D=1.3103 G=0.5220 (457s)
+  [TCGAN_1ch | test r08] epoch  30/50 D=1.3193 G=0.5046 (683s)
+  [TCGAN_1ch | test r08] epoch  40/50 D=1.3230 G=0.4976 (911s)
+  [TCGAN_1ch | test r08] epoch  50/50 D=1.3161 G=0.4981 (1141s)
+  [saved] TCGAN_1ch test r08: QSNR 16.770 dB | MSE 0.00610
+  [SECW_det_1ch | test r08] epoch   1/50 D=1.3349 G=0.6854 (26s)
+  [SECW_det_1ch | test r08] epoch  10/50 D=1.3118 G=0.5557 (259s)
+  [SECW_det_1ch | test r08] epoch  20/50 D=1.3133 G=0.5123 (518s)
+  [SECW_det_1ch | test r08] epoch  30/50 D=1.3178 G=0.4930 (775s)
+  [SECW_det_1ch | test r08] epoch  40/50 D=1.3214 G=0.4799 (1031s)
+  [SECW_det_1ch | test r08] epoch  50/50 D=1.3211 G=0.4727 (1287s)
+  [saved] SECW_det_1ch test r08: QSNR 18.907 dB | MSE 0.00433
+  [SECW_unc_1ch | test r08] epoch   1/50 D=1.3452 G=0.3483 (26s)
+  [SECW_unc_1ch | test r08] epoch  10/50 D=1.2796 G=0.0493 (262s)
+  [SECW_unc_1ch | test r08] epoch  20/50 D=1.2061 G=0.0047 (523s)
+  [SECW_unc_1ch | test r08] epoch  30/50 D=1.1445 G=0.0426 (786s)
+  [SECW_unc_1ch | test r08] epoch  40/50 D=1.1131 G=0.0647 (1047s)
+  [SECW_unc_1ch | test r08] epoch  50/50 D=1.0790 G=0.0894 (1310s)
+  [saved] SECW_unc_1ch test r08: QSNR 16.282 dB | MSE 0.00724 | aleatoric 2.6206 | epistemic 0.0506 | s2_tot 0.805
+  [SECW_unc_4ch | test r08] epoch   1/50 D=1.3409 G=0.3163 (7s)
+  [SECW_unc_4ch | test r08] epoch  10/50 D=1.3530 G=-0.0288 (66s)
+  [SECW_unc_4ch | test r08] epoch  20/50 D=1.3110 G=-0.2004 (132s)
+  [SECW_unc_4ch | test r08] epoch  30/50 D=1.3144 G=-0.3244 (199s)
+  [SECW_unc_4ch | test r08] epoch  40/50 D=1.3192 G=-0.4169 (265s)
+  [SECW_unc_4ch | test r08] epoch  50/50 D=1.3169 G=-0.4742 (331s)
+  [saved] SECW_unc_4ch test r08: QSNR 18.074 dB | MSE 0.00406 | aleatoric 0.0639 | epistemic 0.0111 | s2_tot 2.093
+
+================ FOLD: test patient r10 ================
+  [TCGAN_1ch | test r10] epoch   1/50 D=1.3445 G=0.6698 (23s)
+  [TCGAN_1ch | test r10] epoch  10/50 D=1.3242 G=0.4908 (229s)
+  [TCGAN_1ch | test r10] epoch  20/50 D=1.3259 G=0.4698 (458s)
+  [TCGAN_1ch | test r10] epoch  30/50 D=1.3347 G=0.4589 (686s)
+  [TCGAN_1ch | test r10] epoch  40/50 D=1.3384 G=0.4504 (916s)
+  [TCGAN_1ch | test r10] epoch  50/50 D=1.3330 G=0.4490 (1151s)
+  [saved] TCGAN_1ch test r10: QSNR 9.824 dB | MSE 0.02497
+  [SECW_det_1ch | test r10] epoch   1/50 D=1.3053 G=0.6409 (27s)
+  [SECW_det_1ch | test r10] epoch  10/50 D=1.3227 G=0.5097 (269s)
+  [SECW_det_1ch | test r10] epoch  20/50 D=1.3241 G=0.4758 (537s)
+  [SECW_det_1ch | test r10] epoch  30/50 D=1.3194 G=0.4681 (805s)
+  [SECW_det_1ch | test r10] epoch  40/50 D=1.3115 G=0.4660 (1070s)
+  [SECW_det_1ch | test r10] epoch  50/50 D=1.3032 G=0.4673 (1335s)
+  [saved] SECW_det_1ch test r10: QSNR 10.024 dB | MSE 0.02265
+  [SECW_unc_1ch | test r10] epoch   1/50 D=1.3500 G=0.3537 (28s)
+  [SECW_unc_1ch | test r10] epoch  10/50 D=1.3172 G=-0.1823 (282s)
+  [SECW_unc_1ch | test r10] epoch  20/50 D=1.3037 G=-0.3007 (563s)
+  [SECW_unc_1ch | test r10] epoch  30/50 D=1.2763 G=-0.3485 (843s)
+  [SECW_unc_1ch | test r10] epoch  40/50 D=1.2627 G=-0.3813 (1118s)
+  [SECW_unc_1ch | test r10] epoch  50/50 D=1.2329 G=-0.3962 (1398s)
+  [saved] SECW_unc_1ch test r10: QSNR 9.797 dB | MSE 0.02345 | aleatoric 0.3501 | epistemic 0.0570 | s2_tot 1.524
+  [SECW_unc_4ch | test r10] epoch   1/50 D=1.3323 G=0.3152 (7s)
+  [SECW_unc_4ch | test r10] epoch  10/50 D=1.3612 G=-0.0472 (70s)
+  [SECW_unc_4ch | test r10] epoch  20/50 D=1.3192 G=-0.2233 (139s)
+  [SECW_unc_4ch | test r10] epoch  30/50 D=1.3224 G=-0.3616 (209s)
+  [SECW_unc_4ch | test r10] epoch  40/50 D=1.3225 G=-0.4682 (279s)
+  [SECW_unc_4ch | test r10] epoch  50/50 D=1.3206 G=-0.5407 (348s)
+  [saved] SECW_unc_4ch test r10: QSNR 10.481 dB | MSE 0.01927 | aleatoric 0.1414 | epistemic 0.0234 | s2_tot 2.124
+
+All folds finished (5.75 h in this session).
+
+===== cell 9: 8_qsnr_mse_tcgan_vs_se_cw_single_channel_uncertainty_models =====
+TABLE A — Patient-independent (LOSO) reconstruction quality; each column = held-out patient
+
+===== cell 9: 8_qsnr_mse_tcgan_vs_se_cw_single_channel_uncertainty_models =====
+
+TABLE B — SE+CW vs TCGAN, patient-independent (single-channel, same loss and training)
+
+===== cell 12: c_2_uncertainty_decomposition_window_target_window_of_plot_s =====
+Mean predictive variance per held-out patient — single-channel AECG (MC dropout, T=50)
+
+===== cell 13: c_3_noise_stress_test_single_window =====
+  SNR  Mean aleatoric var  Mean total var (MC)
+Clean             0.66731              0.91641
+15 dB             1.10315              0.95577
+ 5 dB             0.72672              0.70433
+-5 dB             0.71929              0.77175
+
+===== cell 14: c_4_global_noise_stress_test_all_held_out_patients =====
+Global noise stress test — single-channel AECG
+
+===== cell 14: c_4_global_noise_stress_test_all_held_out_patients =====
+  aleatoric: median within-window Spearman ρ = 0.794 | windows with higher variance at -5 dB than clean: 90.6%
+  epistemic: median within-window Spearman ρ = 0.794 | windows with higher variance at -5 dB than clean: 71.1%
+  total    : median within-window Spearman ρ = 0.806 | windows with higher variance at -5 dB than clean: 90.4%
+  Spearman rho (noise level vs aleatoric variance): pooled 0.631 (p=0.0e+00); per patient [0.818, 0.588, 0.386, 0.821, 0.48]; positive in 5/5 patients
+  Spearman rho (noise level vs epistemic variance): pooled 0.364 (p=0.0e+00); per patient [0.792, -0.531, 0.723, 0.832, -0.114]; positive in 3/5 patients
+  Spearman rho (noise level vs total variance): pooled 0.625 (p=0.0e+00); per patient [0.835, 0.623, 0.444, 0.826, 0.346]; positive in 5/5 patients
+
+===== cell 15: c_5_quantitative_metrics_vs_noise_mean_std_across_held_out_p =====
+Metrics vs input noise — single-channel AECG (each value: mean over patients ± std across the 5 held-out patients)
+
+===== cell 16: c_6_calibration_corrected_metrics_held_out_patients =====
+Calibration — single-channel AECG (all held-out patients pooled)
+
+===== cell 16: c_6_calibration_corrected_metrics_held_out_patients =====
+Ideal values: ENCE 0, interval ECE 0, 95% coverage 0.95, Spearman/Pearson as high as possible; lower NLL is better.
+σ-scaling factors (s², fitted on validation data of training patients): {'r01': 1.493, 'r04': 1.278, 'r07': 1.3, 'r08': 0.805, 'r10': 1.524}
+Per-patient calibration (total σ, before scaling)
+
+===== cell 20: d_2_uncertainty_decomposition_window_target_window_of_plot_s =====
+Mean predictive variance per held-out patient — 4-channel AECG (MC dropout, T=50)
+
+===== cell 21: d_3_noise_stress_test_single_window =====
+  SNR  Mean aleatoric var  Mean total var (MC)
+Clean             0.71785              0.73510
+15 dB             0.70674              0.71738
+ 5 dB             0.82645              1.01666
+-5 dB             2.20551              3.52580
+
+===== cell 22: d_4_global_noise_stress_test_all_held_out_patients =====
+Global noise stress test — 4-channel AECG
+
+===== cell 22: d_4_global_noise_stress_test_all_held_out_patients =====
+  aleatoric: median within-window Spearman ρ = 0.697 | windows with higher variance at -5 dB than clean: 79.2%
+  epistemic: median within-window Spearman ρ = 0.891 | windows with higher variance at -5 dB than clean: 87.7%
+  total    : median within-window Spearman ρ = 0.770 | windows with higher variance at -5 dB than clean: 84.8%
+  Spearman rho (noise level vs aleatoric variance): pooled 0.307 (p=0.0e+00); per patient [0.73, 0.128, 0.314, 0.701, 0.168]; positive in 5/5 patients
+  Spearman rho (noise level vs epistemic variance): pooled 0.540 (p=0.0e+00); per patient [0.842, -0.147, 0.769, 0.761, 0.81]; positive in 4/5 patients
+  Spearman rho (noise level vs total variance): pooled 0.335 (p=0.0e+00); per patient [0.758, 0.099, 0.402, 0.725, 0.399]; positive in 5/5 patients
+
+===== cell 23: d_5_quantitative_metrics_vs_noise_mean_std_across_held_out_p =====
+Metrics vs input noise — 4-channel AECG (each value: mean over patients ± std across the 5 held-out patients)
+
+===== cell 24: d_6_calibration_corrected_metrics_held_out_patients =====
+Calibration — 4-channel AECG (all held-out patients pooled)
+
+===== cell 24: d_6_calibration_corrected_metrics_held_out_patients =====
+Ideal values: ENCE 0, interval ECE 0, 95% coverage 0.95, Spearman/Pearson as high as possible; lower NLL is better.
+σ-scaling factors (s², fitted on validation data of training patients): {'r01': 1.614, 'r04': 2.128, 'r07': 2.182, 'r08': 2.093, 'r10': 2.124}
+Per-patient calibration (total σ, before scaling)
+
+===== cell 27: 9_summary_save_zip =====
+SUMMARY — patient-independent (LOSO, 5 held-out patients); ± = std across patients
+
+===== cell 27: 9_summary_save_zip =====
+Saved: /kaggle/working/LOSO_results.zip

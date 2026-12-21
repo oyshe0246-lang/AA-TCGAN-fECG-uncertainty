@@ -1,0 +1,11 @@
+input,test patient,train windows,val windows,test windows,test patient in train/val,test windows overlapping train/val,val windows overlapping train
+1-ch,r01,8608,960,2396,False,0,0
+4-ch,r01,2152,240,599,False,0,0
+1-ch,r04,8608,960,2396,False,0,0
+4-ch,r04,2152,240,599,False,0,0
+1-ch,r07,8608,960,2396,False,0,0
+4-ch,r07,2152,240,599,False,0,0
+1-ch,r08,8608,960,2396,False,0,0
+4-ch,r08,2152,240,599,False,0,0
+1-ch,r10,8608,960,2396,False,0,0
+4-ch,r10,2152,240,599,False,0,0

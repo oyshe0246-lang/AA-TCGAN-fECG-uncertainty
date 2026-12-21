@@ -1,0 +1,4 @@
+Uncertainty,ENCE,interval_ECE,coverage_95,NLL,pearson,spearman,"legacy_ECE (|mean sd - mean |err||, old metric)"
+Aleatoric σ,0.8834,0.0652,0.8281,1.4946,0.3428,0.5875,0.0784
+Total σ (aleatoric + epistemic),0.7202,0.0472,0.8496,1.2127,0.3578,0.5959,0.0675
+Total σ after σ-scaling,0.546,0.0229,0.8768,1.02,0.3917,0.5977,0.078

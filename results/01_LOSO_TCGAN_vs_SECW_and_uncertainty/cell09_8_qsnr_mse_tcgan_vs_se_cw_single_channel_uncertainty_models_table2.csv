@@ -1,0 +1,3 @@
+Metric,TCGAN,SE+CW,Δ (better if > 0),Δ % vs TCGAN,Better in patients,p paired t-test (5 patients),p Wilcoxon (all test windows)
+QSNR ↑,11.9252 ± 4.6236,12.5599 ± 5.2870,0.63471,5.32,5/5,0.174,6.569999999999999e-82
+MSE ↓,0.0221 ± 0.0156,0.0206 ± 0.0154,0.00144,6.53,4/5,0.0815,6.52e-44

@@ -1,0 +1,8 @@
+# Tested on the Kaggle Python 3 GPU image (NVIDIA T4)
+torch
+numpy
+scipy
+pandas
+matplotlib
+pyedflib
+scikit-image

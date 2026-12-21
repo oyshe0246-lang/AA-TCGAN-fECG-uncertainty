@@ -1,0 +1,27 @@
+===== cell 1: 1_find_the_saved_fold_files =====
+Fold files found in: ./LOSO_results
+SECW_unc_1ch  r01:  2396 windows,  479200 samples, s2 = 1.493
+
+===== cell 1: 1_find_the_saved_fold_files =====
+SECW_unc_1ch  r04:  2396 windows,  479200 samples, s2 = 1.278
+SECW_unc_1ch  r07:  2396 windows,  479200 samples, s2 = 1.300
+
+===== cell 1: 1_find_the_saved_fold_files =====
+SECW_unc_1ch  r08:  2396 windows,  479200 samples, s2 = 0.805
+SECW_unc_1ch  r10:  2396 windows,  479200 samples, s2 = 1.524
+SECW_unc_4ch  r01:   599 windows,  119800 samples, s2 = 1.614
+SECW_unc_4ch  r04:   599 windows,  119800 samples, s2 = 2.128
+
+===== cell 1: 1_find_the_saved_fold_files =====
+SECW_unc_4ch  r07:   599 windows,  119800 samples, s2 = 2.182
+SECW_unc_4ch  r08:   599 windows,  119800 samples, s2 = 2.093
+SECW_unc_4ch  r10:   599 windows,  119800 samples, s2 = 2.124
+
+===== cell 2: 2_per_patient_calibration_metrics =====
+Ideal: ENCE 0, interval ECE 0, 95% coverage 0.95, Spearman high.  Spearman does not change with σ-scaling (scaling keeps the ranking).
+
+===== cell 14: 10_summary_table_all_test_windows_zip =====
+Ideal: coverage 0.95, std(z) 1, error drop of the model close to the oracle, AUSE close to 0.
+
+===== cell 14: 10_summary_table_all_test_windows_zip =====
+Saved: /home/user/per_patient_calib/v1_per_patient_calibration.zip

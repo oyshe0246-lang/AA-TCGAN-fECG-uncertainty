@@ -1,0 +1,181 @@
+===== cell 1: 1_install_download_data =====
+  Installing build dependencies ... [?25l[?25hdone
+  Getting requirements to build wheel ... [?25l[?25hdone
+  Preparing metadata (pyproject.toml) ... [?25l[?25hdone
+  Building wheel for pyedflib (pyproject.toml) ... [?25l[?25hdone
+r01.edf size (bytes): 3061792
+r04.edf size (bytes): 3061792
+r07.edf size (bytes): 3061792
+r08.edf size (bytes): 3061792
+r10.edf size (bytes): 3061792
+
+===== cell 2: 0_embedded_tcgan_se_cw_results_seed_0_from_the_loso_re_evalu =====
+Reused fold files: ['fold_SECW_det_1ch_r01.npz', 'fold_SECW_det_1ch_r04.npz', 'fold_SECW_det_1ch_r07.npz', 'fold_SECW_det_1ch_r08.npz', 'fold_SECW_det_1ch_r10.npz', 'fold_TCGAN_1ch_r01.npz', 'fold_TCGAN_1ch_r04.npz', 'fold_TCGAN_1ch_r07.npz', 'fold_TCGAN_1ch_r08.npz', 'fold_TCGAN_1ch_r10.npz']
+
+===== cell 3: 2_imports_settings =====
+Using device: cuda:0
+
+===== cell 4: 3_data_read_once_build_leakage_free_loso_folds =====
+r01: 599 windows x 4 abdominal channels
+r04: 599 windows x 4 abdominal channels
+r07: 599 windows x 4 abdominal channels
+r08: 599 windows x 4 abdominal channels
+r10: 599 windows x 4 abdominal channels
+
+===== cell 4: 3_data_read_once_build_leakage_free_loso_folds =====
+Leakage audit passed: no test patient, window or overlapping window is used for training or validation.
+
+===== cell 5: 4_models_tcgan_generator_with_switchable_se_cw_ag =====
+A0_TCGAN                    686,680 parameters
+A1_TCGAN+SE                 689,336 parameters
+A2_TCGAN+CW                 687,224 parameters
+A3_TCGAN+SE+CW              689,880 parameters
+A4_AA-TCGAN(SE+CW+AG)       691,234 parameters
+
+===== cell 8: 7_loso_loop_train_or_reuse_evaluate_every_variant_and_fold =====
+
+================ FOLD: test patient r01 ================
+  [reuse] A0_TCGAN test r01 <- /kaggle/working/reuse/fold_TCGAN_1ch_r01.npz (QSNR 17.064 dB)
+  [A1_TCGAN+SE | test r01] epoch   1/50 D=1.3614 G=0.6838 (29s)
+  [A1_TCGAN+SE | test r01] epoch  10/50 D=1.3360 G=0.5225 (252s)
+  [A1_TCGAN+SE | test r01] epoch  20/50 D=1.3301 G=0.4929 (499s)
+  [A1_TCGAN+SE | test r01] epoch  30/50 D=1.3320 G=0.4774 (745s)
+  [A1_TCGAN+SE | test r01] epoch  40/50 D=1.3284 G=0.4728 (989s)
+  [A1_TCGAN+SE | test r01] epoch  50/50 D=1.3254 G=0.4721 (1235s)
+  [saved] A1_TCGAN+SE test r01: QSNR 17.186 dB | MSE 0.00609
+  [A2_TCGAN+CW | test r01] epoch   1/50 D=1.3657 G=0.6455 (24s)
+  [A2_TCGAN+CW | test r01] epoch  10/50 D=1.3234 G=0.5193 (236s)
+  [A2_TCGAN+CW | test r01] epoch  20/50 D=1.3244 G=0.4918 (472s)
+  [A2_TCGAN+CW | test r01] epoch  30/50 D=1.3253 G=0.4776 (708s)
+  [A2_TCGAN+CW | test r01] epoch  40/50 D=1.3254 G=0.4692 (944s)
+  [A2_TCGAN+CW | test r01] epoch  50/50 D=1.3242 G=0.4637 (1181s)
+  [saved] A2_TCGAN+CW test r01: QSNR 17.388 dB | MSE 0.00550
+  [reuse] A3_TCGAN+SE+CW test r01 <- /kaggle/working/reuse/fold_SECW_det_1ch_r01.npz (QSNR 17.614 dB)
+  [A4_AA-TCGAN(SE+CW+AG) | test r01] epoch   1/50 D=1.3629 G=0.6961 (28s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r01] epoch  10/50 D=1.3258 G=0.5130 (278s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r01] epoch  20/50 D=1.3285 G=0.4811 (555s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r01] epoch  30/50 D=1.3291 G=0.4671 (832s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r01] epoch  40/50 D=1.3309 G=0.4590 (1108s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r01] epoch  50/50 D=1.3284 G=0.4548 (1382s)
+  [saved] A4_AA-TCGAN(SE+CW+AG) test r01: QSNR 17.447 dB | MSE 0.00570
+
+================ FOLD: test patient r04 ================
+  [reuse] A0_TCGAN test r04 <- /kaggle/working/reuse/fold_TCGAN_1ch_r04.npz (QSNR 8.253 dB)
+  [A1_TCGAN+SE | test r04] epoch   1/50 D=1.3554 G=0.6596 (24s)
+  [A1_TCGAN+SE | test r04] epoch  10/50 D=1.3361 G=0.4879 (245s)
+  [A1_TCGAN+SE | test r04] epoch  20/50 D=1.3495 G=0.4544 (489s)
+  [A1_TCGAN+SE | test r04] epoch  30/50 D=1.3508 G=0.4401 (733s)
+  [A1_TCGAN+SE | test r04] epoch  40/50 D=1.3476 G=0.4334 (977s)
+  [A1_TCGAN+SE | test r04] epoch  50/50 D=1.3461 G=0.4337 (1220s)
+  [saved] A1_TCGAN+SE test r04: QSNR 8.416 dB | MSE 0.03199
+  [A2_TCGAN+CW | test r04] epoch   1/50 D=1.3642 G=0.5998 (23s)
+  [A2_TCGAN+CW | test r04] epoch  10/50 D=1.3441 G=0.4787 (235s)
+  [A2_TCGAN+CW | test r04] epoch  20/50 D=1.3526 G=0.4524 (469s)
+  [A2_TCGAN+CW | test r04] epoch  30/50 D=1.3581 G=0.4381 (703s)
+  [A2_TCGAN+CW | test r04] epoch  40/50 D=1.3590 G=0.4275 (938s)
+  [A2_TCGAN+CW | test r04] epoch  50/50 D=1.3595 G=0.4201 (1173s)
+  [saved] A2_TCGAN+CW test r04: QSNR 8.140 dB | MSE 0.03431
+  [reuse] A3_TCGAN+SE+CW test r04 <- /kaggle/working/reuse/fold_SECW_det_1ch_r04.npz (QSNR 8.473 dB)
+  [A4_AA-TCGAN(SE+CW+AG) | test r04] epoch   1/50 D=1.3065 G=0.6595 (28s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r04] epoch  10/50 D=0.4927 G=1.0399 (276s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r04] epoch  20/50 D=0.0789 G=1.9255 (552s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r04] epoch  30/50 D=0.0656 G=1.9189 (827s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r04] epoch  40/50 D=0.0272 G=2.0910 (1103s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r04] epoch  50/50 D=0.0143 G=2.3277 (1377s)
+  [saved] A4_AA-TCGAN(SE+CW+AG) test r04: QSNR 8.057 dB | MSE 0.04655
+
+================ FOLD: test patient r07 ================
+  [reuse] A0_TCGAN test r07 <- /kaggle/working/reuse/fold_TCGAN_1ch_r07.npz (QSNR 7.715 dB)
+  [A1_TCGAN+SE | test r07] epoch   1/50 D=1.3875 G=0.6420 (24s)
+  [A1_TCGAN+SE | test r07] epoch  10/50 D=1.3414 G=0.4856 (244s)
+  [A1_TCGAN+SE | test r07] epoch  20/50 D=1.3509 G=0.4485 (489s)
+  [A1_TCGAN+SE | test r07] epoch  30/50 D=1.3554 G=0.4325 (735s)
+  [A1_TCGAN+SE | test r07] epoch  40/50 D=1.3575 G=0.4243 (980s)
+  [A1_TCGAN+SE | test r07] epoch  50/50 D=1.3517 G=0.4242 (1226s)
+  [saved] A1_TCGAN+SE test r07: QSNR 7.786 dB | MSE 0.03746
+  [A2_TCGAN+CW | test r07] epoch   1/50 D=1.3546 G=0.5816 (23s)
+  [A2_TCGAN+CW | test r07] epoch  10/50 D=1.3485 G=0.4631 (235s)
+  [A2_TCGAN+CW | test r07] epoch  20/50 D=1.3543 G=0.4334 (471s)
+  [A2_TCGAN+CW | test r07] epoch  30/50 D=1.3581 G=0.4199 (706s)
+  [A2_TCGAN+CW | test r07] epoch  40/50 D=1.3577 G=0.4127 (942s)
+  [A2_TCGAN+CW | test r07] epoch  50/50 D=1.3574 G=0.4091 (1179s)
+  [saved] A2_TCGAN+CW test r07: QSNR 7.230 dB | MSE 0.03792
+  [reuse] A3_TCGAN+SE+CW test r07 <- /kaggle/working/reuse/fold_SECW_det_1ch_r07.npz (QSNR 7.780 dB)
+  [A4_AA-TCGAN(SE+CW+AG) | test r07] epoch   1/50 D=1.2652 G=0.6411 (28s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r07] epoch  10/50 D=0.6852 G=0.9344 (275s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r07] epoch  20/50 D=1.2603 G=0.6909 (547s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r07] epoch  30/50 D=1.2105 G=0.6952 (827s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r07] epoch  40/50 D=1.1768 G=0.7055 (1100s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r07] epoch  50/50 D=1.2588 G=0.6991 (1378s)
+  [saved] A4_AA-TCGAN(SE+CW+AG) test r07: QSNR 5.810 dB | MSE 0.04544
+
+================ FOLD: test patient r08 ================
+  [reuse] A0_TCGAN test r08 <- /kaggle/working/reuse/fold_TCGAN_1ch_r08.npz (QSNR 16.770 dB)
+  [A1_TCGAN+SE | test r08] epoch   1/50 D=1.3413 G=0.6864 (24s)
+  [A1_TCGAN+SE | test r08] epoch  10/50 D=1.3140 G=0.5494 (247s)
+  [A1_TCGAN+SE | test r08] epoch  20/50 D=1.3228 G=0.5080 (490s)
+  [A1_TCGAN+SE | test r08] epoch  30/50 D=1.3183 G=0.4901 (732s)
+  [A1_TCGAN+SE | test r08] epoch  40/50 D=1.3184 G=0.4823 (980s)
+  [A1_TCGAN+SE | test r08] epoch  50/50 D=1.3194 G=0.4765 (1221s)
+  [saved] A1_TCGAN+SE test r08: QSNR 18.636 dB | MSE 0.00444
+  [A2_TCGAN+CW | test r08] epoch   1/50 D=1.3762 G=0.6590 (24s)
+  [A2_TCGAN+CW | test r08] epoch  10/50 D=1.3148 G=0.5451 (233s)
+  [A2_TCGAN+CW | test r08] epoch  20/50 D=1.3205 G=0.5058 (467s)
+  [A2_TCGAN+CW | test r08] epoch  30/50 D=1.3273 G=0.4878 (702s)
+  [A2_TCGAN+CW | test r08] epoch  40/50 D=1.3266 G=0.4803 (936s)
+  [A2_TCGAN+CW | test r08] epoch  50/50 D=1.3293 G=0.4744 (1170s)
+  [saved] A2_TCGAN+CW test r08: QSNR 18.541 dB | MSE 0.00481
+  [reuse] A3_TCGAN+SE+CW test r08 <- /kaggle/working/reuse/fold_SECW_det_1ch_r08.npz (QSNR 18.907 dB)
+  [A4_AA-TCGAN(SE+CW+AG) | test r08] epoch   1/50 D=1.3136 G=0.7060 (27s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r08] epoch  10/50 D=1.3090 G=0.5671 (273s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r08] epoch  20/50 D=1.3020 G=0.5238 (547s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r08] epoch  30/50 D=1.3036 G=0.5088 (820s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r08] epoch  40/50 D=1.3042 G=0.5004 (1096s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r08] epoch  50/50 D=1.3057 G=0.4943 (1369s)
+  [saved] A4_AA-TCGAN(SE+CW+AG) test r08: QSNR 18.432 dB | MSE 0.00455
+
+================ FOLD: test patient r10 ================
+  [reuse] A0_TCGAN test r10 <- /kaggle/working/reuse/fold_TCGAN_1ch_r10.npz (QSNR 9.824 dB)
+  [A1_TCGAN+SE | test r10] epoch   1/50 D=1.3703 G=0.6623 (24s)
+  [A1_TCGAN+SE | test r10] epoch  10/50 D=1.3270 G=0.4890 (243s)
+  [A1_TCGAN+SE | test r10] epoch  20/50 D=1.3286 G=0.4649 (486s)
+  [A1_TCGAN+SE | test r10] epoch  30/50 D=1.3335 G=0.4549 (730s)
+  [A1_TCGAN+SE | test r10] epoch  40/50 D=1.3379 G=0.4469 (973s)
+  [A1_TCGAN+SE | test r10] epoch  50/50 D=1.3255 G=0.4492 (1225s)
+  [saved] A1_TCGAN+SE test r10: QSNR 9.077 dB | MSE 0.02689
+  [A2_TCGAN+CW | test r10] epoch   1/50 D=1.3525 G=0.6283 (23s)
+  [A2_TCGAN+CW | test r10] epoch  10/50 D=1.3330 G=0.4799 (235s)
+  [A2_TCGAN+CW | test r10] epoch  20/50 D=1.3372 G=0.4584 (469s)
+  [A2_TCGAN+CW | test r10] epoch  30/50 D=1.3436 G=0.4457 (703s)
+  [A2_TCGAN+CW | test r10] epoch  40/50 D=1.3454 G=0.4361 (937s)
+  [A2_TCGAN+CW | test r10] epoch  50/50 D=1.3459 G=0.4323 (1173s)
+  [saved] A2_TCGAN+CW test r10: QSNR 10.365 dB | MSE 0.02294
+  [reuse] A3_TCGAN+SE+CW test r10 <- /kaggle/working/reuse/fold_SECW_det_1ch_r10.npz (QSNR 10.024 dB)
+  [A4_AA-TCGAN(SE+CW+AG) | test r10] epoch   1/50 D=1.3104 G=0.6781 (28s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r10] epoch  10/50 D=1.3151 G=0.4878 (274s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r10] epoch  20/50 D=1.3125 G=0.4695 (548s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r10] epoch  30/50 D=1.3089 G=0.4645 (821s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r10] epoch  40/50 D=1.3069 G=0.4621 (1094s)
+  [A4_AA-TCGAN(SE+CW+AG) | test r10] epoch  50/50 D=1.3035 G=0.4620 (1365s)
+  [saved] A4_AA-TCGAN(SE+CW+AG) test r10: QSNR 10.327 dB | MSE 0.02274
+
+All folds finished (5.25 h in this session).
+
+===== cell 10: 8_table_1_ablation_mean_std_across_the_5_held_out_patients =====
+TABLE 1 — Ablation, patient-independent (LOSO); ± = std across the 5 held-out patients; seed 0
+
+===== cell 10: 8_table_1_ablation_mean_std_across_the_5_held_out_patients =====
+Per-patient MSE
+
+===== cell 11: 9_tables_2_3_confidence_intervals_significance =====
+TABLE 2 — Mean and 95% CI over held-out patients
+
+===== cell 11: 9_tables_2_3_confidence_intervals_significance =====
+TABLE 3 — Each variant vs TCGAN (paired by held-out patient)
+
+===== cell 11: 9_tables_2_3_confidence_intervals_significance =====
+TABLE 4 — Each attention variant vs SE+CW (does AG / a single module help over SE+CW?)
+
+===== cell 13: 11_zip =====
+Reused from LOSO re-evaluation: {'A0_TCGAN/r01': True, 'A0_TCGAN/r04': True, 'A0_TCGAN/r07': True, 'A0_TCGAN/r08': True, 'A0_TCGAN/r10': True, 'A3_TCGAN+SE+CW/r01': True, 'A3_TCGAN+SE+CW/r04': True, 'A3_TCGAN+SE+CW/r07': True, 'A3_TCGAN+SE+CW/r08': True, 'A3_TCGAN+SE+CW/r10': True}
+Saved: /kaggle/working/LOSO_ablation_results.zip
